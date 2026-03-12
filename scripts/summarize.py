@@ -1,11 +1,10 @@
-"""Document summarization with Anthropic Claude."""
+"""Summarization helpers using Claude."""
 
 import anthropic
 
 client = anthropic.Anthropic()  # Uses ANTHROPIC_API_KEY env var
 
 def summarize_document(text: str) -> str:
-    """Summarize a long document using Claude."""
     message = client.messages.create(
         model="claude-3-5-sonnet-20241022",
         max_tokens=2048,
@@ -18,7 +17,7 @@ def summarize_document(text: str) -> str:
 
 
 def summarize_meeting_notes(notes: str) -> str:
-    """Summarize meeting notes with structured output."""
+    """Extract decisions, action items, open questions from meeting notes."""
     message = client.messages.create(
         model="claude-3-5-sonnet-20241022",
         max_tokens=1024,

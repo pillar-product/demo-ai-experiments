@@ -1,4 +1,4 @@
-"""OpenAI embeddings for simple vector similarity search."""
+"""Quick embedding search — testing text-embedding-3-small for doc retrieval."""
 
 import openai
 import numpy as np
@@ -7,7 +7,6 @@ client = openai.OpenAI()  # Uses OPENAI_API_KEY env var
 
 
 def get_embedding(text: str) -> list[float]:
-    """Get embedding vector for a text string."""
     response = client.embeddings.create(
         model="text-embedding-3-small",
         input=text
@@ -15,15 +14,13 @@ def get_embedding(text: str) -> list[float]:
     return response.data[0].embedding
 
 
-def cosine_similarity(a: list[float], b: list[float]) -> float:
-    """Compute cosine similarity between two vectors."""
+def cosine_similarity(a, b):
     a_arr = np.array(a)
     b_arr = np.array(b)
     return float(np.dot(a_arr, b_arr) / (np.linalg.norm(a_arr) * np.linalg.norm(b_arr)))
 
 
 def find_most_similar(query: str, documents: list[str]) -> str:
-    """Find the most similar document to a query."""
     query_embedding = get_embedding(query)
     doc_embeddings = [get_embedding(doc) for doc in documents]
 

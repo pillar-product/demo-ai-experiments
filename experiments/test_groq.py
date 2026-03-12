@@ -8,7 +8,7 @@ response = client.chat.completions.create(
     model="llama-3.1-70b-versatile",
     messages=[
         {"role": "system", "content": "You are a concise assistant. Answer in 2-3 sentences max."},
-        {"role": "user", "content": "What are the key risk factors for sovereign wealth fund investments in 2024?"}
+        {"role": "user", "content": "What are the key risk factors for emerging market debt portfolios in 2024?"}
     ],
     temperature=0.2,
     max_tokens=500
